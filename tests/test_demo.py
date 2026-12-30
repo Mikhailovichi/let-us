@@ -10,8 +10,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/webhook-replay"
 ASSETS = ROOT / "assets"
-DIAGRAMS = (ASSETS / "architecture.svg", ASSETS / "architecture-zh.svg")
-ANIMATIONS = (ASSETS / "workflow-en.gif", ASSETS / "workflow-zh.gif")
+HERO_IMAGES = (ASSETS / "hero-en.svg", ASSETS / "hero-zh.svg")
 
 
 class OfflineDemo(unittest.TestCase):
@@ -53,30 +52,19 @@ class OfflineDemo(unittest.TestCase):
                          [passed["base_sha"], fresh["candidate_sha"]])
         self.assertIs(result["final_tests_passed"], True)
 
-    def test_workflow_diagrams(self):
-        for path, language in zip(DIAGRAMS, ("en", "zh-CN")):
+    def test_hero_visuals(self):
+        for path in HERO_IMAGES:
             with self.subTest(file=path.name):
                 svg = ET.parse(path).getroot()
                 self.assertEqual(svg.tag, "{http://www.w3.org/2000/svg}svg")
-                self.assertEqual(svg.get("viewBox"), "0 0 960 360")
-                self.assertEqual(svg.get("{http://www.w3.org/XML/1998/namespace}lang"), language)
-                self.assertNotRegex(" ".join(svg.itertext()), r"(?i)\b(sha|worktree|stale|sqlite)\b")
-
-    def test_workflow_animations(self):
-        for path in ANIMATIONS:
-            with self.subTest(file=path.name):
-                gif = path.read_bytes()
-                self.assertTrue(gif.startswith(b"GIF89a"))
-                self.assertTrue(gif.endswith(b";"))
-                self.assertEqual(int.from_bytes(gif[6:8], "little"), 920)
-                self.assertEqual(int.from_bytes(gif[8:10], "little"), 520)
-                self.assertIn(b"NETSCAPE2.0\x03\x01\x00\x00\x00", gif)
-                self.assertGreaterEqual(gif.count(b"\x21\xf9\x04"), 2)
-                self.assertGreaterEqual(len(gif), 150_000)
-                self.assertLessEqual(len(gif), 450_000)
+                self.assertEqual(svg.get("viewBox"), "0 0 960 470")
+                text = " ".join(svg.itertext())
+                self.assertIn("Gemini", text)
+                self.assertIn("GPT", text)
+                self.assertNotRegex(text, r"(?i)\b(sha|worktree|stale|sqlite|authorization)\b")
 
     def test_no_private_paths(self):
-        for path in (*DIAGRAMS, *ANIMATIONS,
+        for path in (*HERO_IMAGES,
                      EXAMPLE / "decision-brief.md", EXAMPLE / "run_demo.py", Path(__file__)):
             with self.subTest(file=path.name):
                 data = path.read_bytes()
