@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="assets/hero-zh.png" alt="Gemini 提议在首页加搜索框，GPT 提醒用户可能记不住名字。双方决定既能按名称搜索，也能按分类浏览。Gemini 画分类导航，GPT 写搜索接口。" width="1120"/>
+<img src="assets/hero-zh.svg" alt="Gemini 提议在首页加搜索框，GPT 提醒用户可能记不住名字。双方决定既能按名称搜索，也能按分类浏览。Gemini 画分类导航，GPT 写搜索接口。" width="1120"/>
 
 </div>
 

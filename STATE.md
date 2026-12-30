@@ -7,6 +7,6 @@
 ## 现状
 
 - 仓库包含 4 项技能：`let-us-talk`、`let-us-work`，以及兼容保留的 `orca-discuss`、`orca-flow`。
-- 英文 `README.md` 和中文 `README.zh-CN.md` 分别引用 `assets/hero-en.png` 和 `assets/hero-zh.png`。两张主图均以 2× 导出（2240 × 1240），用首页搜索与分类浏览展示 Gemini 和 GPT 如何从讨论走向分工。
+- 英文 `README.md` 和中文 `README.zh-CN.md` 分别引用 `assets/hero-en.svg` 和 `assets/hero-zh.svg`。两张 SVG 各自内嵌对应的 2× PNG 原图（2240 × 1240），用局部 CSS 动效展示 Gemini 和 GPT 从讨论到分工的过程。每轮 9 秒，前 5 秒依次突出对话、共识和分工，后 4 秒静止。开启减少动态效果时只显示原图。
 - `packaging/build_dist.py --check` 负责校验全部 4 项技能并构建 `dist/workbuddy/let-us-talk.zip` 与 `dist/workbuddy/let-us-work.zip`。
 - `examples/webhook-replay/run_demo.py` 保留作为免密钥离线可复跑示例。

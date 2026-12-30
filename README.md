@@ -11,7 +11,7 @@
 
 <br/>
 
-<img src="assets/hero-en.png" alt="Gemini suggests a search box. GPT asks what happens if users forget the name. They agree on search and browsing by category. Gemini designs category navigation and GPT builds the search API." width="1120"/>
+<img src="assets/hero-en.svg" alt="Gemini suggests a search box. GPT asks what happens if users forget the name. They agree on search and browsing by category. Gemini designs category navigation and GPT builds the search API." width="1120"/>
 
 </div>
 
