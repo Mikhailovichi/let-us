@@ -60,7 +60,7 @@ class OfflineDemo(unittest.TestCase):
             with self.subTest(file=path.name):
                 png = path.read_bytes()
                 self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"))
-                self.assertEqual(struct.unpack_from(">II", png, 16), (2240, 1240))
+                self.assertEqual(struct.unpack_from(">II", png, 16), (2240, 1280))
                 self.assertTrue(png.endswith(b"IEND\xaeB`\x82"))
                 self.assertGreaterEqual(len(png), 80_000)
                 self.assertLessEqual(len(png), 320_000)
@@ -71,11 +71,11 @@ class OfflineDemo(unittest.TestCase):
             with self.subTest(file=path.name):
                 root = ET.parse(path).getroot()
                 self.assertEqual(root.tag, ns + "svg")
-                self.assertEqual(root.get("viewBox"), "0 0 1120 620")
+                self.assertEqual(root.get("viewBox"), "0 0 1120 640")
                 images = root.findall(".//" + ns + "image")
                 self.assertEqual(len(images), 1)
                 image = images[0]
-                self.assertEqual((image.get("width"), image.get("height")), ("1120", "620"))
+                self.assertEqual((image.get("width"), image.get("height")), ("1120", "640"))
                 prefix, payload = image.get("href", "").split(",", 1)
                 self.assertEqual(prefix, "data:image/png;base64")
                 self.assertEqual(base64.b64decode(payload, validate=True),
@@ -83,8 +83,12 @@ class OfflineDemo(unittest.TestCase):
 
                 css = root.findtext(ns + "style", "")
                 self.assertIn("@media (prefers-reduced-motion: no-preference)", css)
-                self.assertIn("9s linear infinite", css)
+                self.assertIn("10.5s linear infinite", css)
                 self.assertNotRegex(css, r"(?i)@import|https?:|url\(\s*[^#]")
+                stage = root.find(f"{ns}g[@class='stage']")
+                self.assertIsNotNone(stage)
+                self.assertEqual(stage.get("display"), "none")
+                ids = {node.get("id") for node in root.iter() if node.get("id")}
                 for node in root.iter():
                     self.assertNotIn(node.tag.split("}")[-1].lower(), ("script", "foreignobject"))
                     for key, value in node.attrib.items():
@@ -92,6 +96,7 @@ class OfflineDemo(unittest.TestCase):
                         self.assertFalse(attr.startswith("on"))
                         if attr == "href" and node is not image:
                             self.assertTrue(value.startswith("#"))
+                            self.assertIn(value[1:], ids)
                         elif attr != "href":
                             self.assertNotRegex(value, r"(?i)https?:|url\(\s*[^#]")
 
