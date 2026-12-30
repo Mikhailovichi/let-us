@@ -118,12 +118,14 @@ def validate_sources(root):
             check(len(text.splitlines()) <= 160, f"Skill {directory.name} exceeds 160 lines")
         sources[directory.name] = parse(text, directory.name)
     check({"let-us-talk", "let-us-work", "orca-flow", "orca-discuss"} <= sources.keys(), "Missing skill")
-    for folder in ("skills", "packaging", "tests"):
+    for folder in ("skills", "packaging", "tests", "examples"):
+        if not (root / folder).exists():
+            continue
         for path in (root / folder).rglob("*"):
             check(not path.is_symlink(), "Symlink in source tree")
             if path.is_file() and "__pycache__" not in path.parts and path.name != ".DS_Store":
                 public(path.read_text(encoding="utf-8"), path.relative_to(root))
-    for filename in ("README.md", "LICENSE", ".gitignore", "AGENTS.md", "STATE.md", ".ws/manifest.toml"):
+    for filename in ("README.md", "README.zh-CN.md", "LICENSE", ".gitignore", "AGENTS.md", "STATE.md", ".ws/manifest.toml"):
         if (root / filename).exists():
             public((root / filename).read_text(encoding="utf-8"), filename)
     return sources

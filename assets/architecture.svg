@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Let Us · From blind review to authorized merge</title>
+  <desc id="desc">Let Us Talk produces a Decision Brief. Let Us Work isolates the change and reviews the exact commit independently. One changed line revokes the pass. A fresh review and separate authorization are required to merge.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2="1">
+      <stop stop-color="#121e32"/>
+      <stop offset="1" stop-color="#09111f"/>
+    </linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#7899c3" opacity=".2"/>
+    </pattern>
+    <path id="arrow" d="M0 0h119m-7-6 7 6-7 6" stroke="#7991b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <style>
+      text {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill:#f2f6ff}
+      .mono {font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-weight:600}
+      .head {font-size:20px; font-weight:700}
+      .detail {font-size:16px; fill:#bdcde3}
+      .icon {fill:none; stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round}
+    </style>
+  </defs>
+  <rect x=".5" y=".5" width="959" height="359" rx="20" fill="url(#ink)" stroke="#31425b"/>
+  <rect x="16" y="62" width="928" height="93" fill="url(#grid)"/>
+  <g transform="translate(31 31)" stroke="#7debd0" stroke-width="3.5" stroke-linecap="round" fill="none">
+    <path d="M0 0l7 7-7 7M12 14h10"/>
+  </g>
+  <text x="66" y="45" font-size="22" font-weight="700">Let Us</text>
+  <text x="928" y="43" text-anchor="end" class="mono" font-size="14" letter-spacing="1.3" style="fill:#a5bad6">FROM DISCUSSION TO MERGE</text>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink">
+    <use x="176" y="109" xlink:href="#arrow"/>
+    <use x="405" y="109" xlink:href="#arrow"/>
+    <use x="634" y="109" xlink:href="#arrow"/>
+  </g>
+  <g class="icon">
+    <g transform="translate(121 109)" stroke="#85c8ff">
+      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#152e4b" stroke="#38658f" stroke-width="1.5"/>
+      <path d="M-8 7h-3l-8 6V-11q0-5 5-5H4q5 0 5 5v2"/>
+      <path d="M-3 0q0-4 4-4h14q4 0 4 4v18l-7-5H1q-4 0-4-4Z"/>
+      <path d="M4 4h8"/>
+    </g>
+    <g transform="translate(350 109)" stroke="#c0a9ff">
+      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#292544" stroke="#67578e" stroke-width="1.5"/>
+      <path d="M-14-15q0-4 4-4H4l10 10v24q0 4-4 4h-20q-4 0-4-4ZM4-19v10h10M-7-1H7M-7 7H3"/>
+    </g>
+    <g transform="translate(579 109)" stroke="#70e2e9">
+      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#12333f" stroke="#366d78" stroke-width="1.5"/>
+      <circle cx="-11" cy="-14" r="5"/><circle cx="-11" cy="14" r="5"/><circle cx="12" cy="-11" r="5"/>
+      <path d="M-11-9V9M12-6C12 6-11-1-11 9"/>
+    </g>
+    <g transform="translate(808 109)" stroke="#71eac0">
+      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#103632" stroke="#307663" stroke-width="1.5"/>
+      <path d="M0-19l17 7v9Q17 12 0 20Q-17 12-17-3v-9Z"/>
+      <path d="M-8 0l6 6L9-6"/>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <g class="head">
+      <text x="121" y="183">Let Us Talk</text>
+      <text x="350" y="183">Decision Brief</text>
+      <text x="579" y="183">Let Us Work</text>
+      <text x="808" y="183">STALE Guard</text>
+    </g>
+    <g class="detail">
+      <text x="121" y="211" class="detail">Blind multi-model room</text>
+      <text x="121" y="234" class="detail">Kills sycophancy</text>
+      <text x="350" y="211" class="detail">Contract only</text>
+      <text x="350" y="234" class="detail">No merge authorization</text>
+      <text x="579" y="211" class="detail">Isolated worktree</text>
+      <text x="579" y="234" class="detail">Independent SHA review</text>
+      <text x="808" y="211" class="detail">Check the reviewed SHA</text>
+      <text x="808" y="234" font-size="16" font-weight="600" style="fill:#71eac0">Authorized merge</text>
+    </g>
+  </g>
+  <rect x="28" y="264" width="904" height="68" rx="13" fill="#080f1c" stroke="#273953"/>
+  <g class="mono" font-size="16">
+    <text x="52" y="304" class="mono" style="fill:#71eac0">PASS</text>
+    <path d="M111 298h36l-5-5m5 5-5 5M473 298h36l-5-5m5 5-5 5" stroke="#7891b1" stroke-width="2" fill="none"/>
+    <text x="167" y="304" class="mono">1 line changed = PASS revoked</text>
+    <text x="530" y="304" class="mono" style="fill:#ffb574">STALE</text>
+    <text x="908" y="304" text-anchor="end" font-size="16" style="fill:#c2d4e9">Review again before merging</text>
+  </g>
+</svg>

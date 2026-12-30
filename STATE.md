@@ -1,17 +1,16 @@
-# Agent Skills
+# let-us
 
 ## 当前目标
-维护三项可独立安装的技能和一份无脚本的 WorkBuddy 发行包。
 
-## 现状与分支
-main 包含 Let Us Talk、Orca Discuss 和 Orca Flow。构建与离线测试入口见 README.md。
+将自建开源技能仓库 `Mikhailovichi/let-us` 打造为面向开发者的双子星产品：`let-us-talk`（方案评审聊天室）与 `let-us-work`（隔离施工与独立验收），附带共享 `~/.config/let-us/profile.json` 个性化底座、免密钥离线支付回调重放 Demo，以及 WorkBuddy 双 ZIP 纯净构建。
 
-## 关键决策
-- 聊天室只保存角色和后端配置，真实调用需单独授权。
-- WorkBuddy 版复用同一份讨论协议，构建时移除本地操作。
+## 现状
+
+- 仓库内包含 4 项技能：`let-us-talk`、`let-us-work`，以及兼容保留的 `orca-discuss`、`orca-flow`。
+- 英文 `README.md` 为主入口，配套独立 `README.zh-CN.md`，首屏聚焦双主角与离线可复跑案例。
+- `packaging/build_dist.py --check` 负责校验全部 4 项技能并构建 `dist/workbuddy/let-us-talk.zip` 与 `dist/workbuddy/let-us-work.zip`。
+- `examples/webhook-replay/run_demo.py` 提供免密钥离线黑盒演示（SQLite 崩溃重放 + Commit SHA 过期拦截）。
 
 ## 下一步
-发布前在目标客户端验证导入、触发边界和模型回执。
 
-## 阻塞项
-本地构建无阻塞。离线测试不覆盖平台审核与真实模型服务。
+完成全量测试、视觉资产复核与独立审阅后，由维护者确认创建并推送公开仓库 `github.com/Mikhailovichi/let-us`。

@@ -3,7 +3,7 @@ display_name_en: "Let Us Talk — Multi-Model Decision & Review Partner"
 description_zh: "比较备选方案，找出容易漏掉的风险，明确哪条证据值得先查。可自审、手动征求第二意见，或整理共享决策单交给开发。"
 description_en: "Compare options, challenge assumptions and identify evidence that could change the decision. Review solo, seek a second opinion or hand a decision brief to developers."
 version: "1.1.0"
-author: "Agent Skills contributors"
+author: "Mitchi (Mikhailovichi)"
 examples_zh:
   - "聊一下，新流程该全量上线还是先选两家店试？"
   - "帮我挑挑这个迁移计划里最危险的假设。"

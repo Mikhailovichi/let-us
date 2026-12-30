@@ -3,7 +3,7 @@ display_name_en: "Let Us Work — Development Coordination and Independent Revie
 description_zh: "把需求或决策单拆成任务，明确文件边界、依赖和验收标准。纯对话版提供计划、任务单和独立复核清单。"
 description_en: "Turn a request or decision brief into scoped tasks with dependencies and independent acceptance checks. The chat edition produces plans and handoff checklists."
 version: "1.0.0"
-author: "Agent Skills contributors"
+author: "Mitchi (Mikhailovichi)"
 examples_zh:
   - "开工，按这份决策单拆出可以并行的任务。"
   - "我一个人开发，请准备一份给独立审稿者的验收清单。"

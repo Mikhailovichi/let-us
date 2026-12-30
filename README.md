@@ -1,48 +1,142 @@
-# Agent Skills
+<div align="center">
 
-**Let Us Talk（聊一下）｜方案评审与决策参谋**
+# Let Us
 
-**Let Us Talk — Multi-Model Decision & Review Partner**
+**Stop letting one AI grade its own homework.**  
+**Let us talk, then let us work.**
 
-“聊一下，新流程该直接上线，还是先选两家店试？” 主持先独立判断，参谋分头核实证据。只有分歧会改变决定时，才多问一轮。最后讲清建议、少数派的顾虑和最值得先查的一件事。
+*Two open Agent Skills that turn the models already on your machine into a blind-review room and an independent code-review gate — zero lock-in, zero external dependencies.*
 
-“Let's talk this through. Should we launch everywhere or try two stores first?” The host and advisers form independent views. They revisit disagreements only when the answer could change the decision. You get a recommendation, the strongest dissent and one practical check.
+[English](README.md) · [简体中文](README.zh-CN.md) · [Try the Offline Demo](#try-the-15-second-offline-demo) · [Install](#install-in-30-seconds)
 
-| Skill | 用途 | When to use it |
-| --- | --- | --- |
-| [let-us-talk](skills/let-us-talk/SKILL.md) | 跨平台方案评审。首次组建聊天室，只有一个模型时可自审或转交第二意见卡，收敛后可输出共享决策单。 | Compare options across models, review solo or pass a neutral brief, and hand off a decision brief. |
-| [let-us-work](skills/let-us-work/SKILL.md) | 跨平台开发编排与独立验收。可承接决策单，按提交 SHA 绑定审稿回执、基线变动自动作废，支持 Orca 与本地 Git/CLI 分层适配。 | Coordinate implementation, isolated worktrees and commit-bound independent review across Orca or generic Git/CLI hosts. |
-| [orca-discuss](skills/orca-discuss/SKILL.md) | Orca 专用讨论入口（兼容保留）。日常可直接用 `let-us-talk` 搭配本地个性配置替代。 | Dedicated Orca adviser shortcut kept for compatibility. |
-| [orca-flow](skills/orca-flow/SKILL.md) | Orca 开发编排（兼容保留）。拆任务、隔离工作树、独立验收、串行合并并统计用量。 | Full Orca workflow kept for compatibility and invoked by `let-us-work` when Orca is present. |
+<br/>
 
-`let-us-talk` 与 `orca-discuss` 触发词重叠，同一助手选一项启用即可。两套通用技能共用 `~/.config/let-us/profile.json` 保存个性化角色，升级技能正文不会覆盖你的个人配置。
+<img src="assets/demo.gif" alt="Let Us payment webhook crash-replay demo showing FAIL on double credit, PASS on atomic transaction, and STALE merge block after a one-line edit" width="840"/>
 
-## 安装 / Install
+</div>
 
-**[npx skills](https://github.com/vercel-labs/skills)** · 在本仓库根目录选择一项安装。From this checkout, choose a skill and follow the agent picker. Replace the slug to install another.
+---
 
-```sh
-npx skills add . --list
-npx skills add . --skill let-us-talk -g
+## You reviewed the code yesterday. Someone changed one line today. Does yesterday's `PASS` still count?
+
+Most AI coding setups share the same two blind spots:
+
+1. **The Yes-Man Loop.** Ask one model whether your architecture makes sense and it usually agrees before probing the edge cases. Even spawning a subagent often runs the exact same model talking to itself.
+2. **Self-Graded Homework.** The same session writes the patch, runs a happy-path test, and declares victory. When someone slips in one more line — or `main` moves ahead — nobody invalidates the old review.
+
+**Let Us** splits that loop into two standalone, composable [Agent Skills](https://agentskills.io):
+
+- **[`let-us-talk`](skills/let-us-talk/SKILL.md)** — Discovers the agent CLIs and model providers already on your machine, lets you pick a **Host** and **Advisers** for a review room, runs blind first-pass critiques, challenges only decision-changing disagreements, and hands off a clean **Decision Brief**.
+- **[`let-us-work`](skills/let-us-work/SKILL.md)** — Turns a request or Decision Brief into isolated worktree tasks, binds every independent review to exact `base_sha` + `candidate_sha` + contract hashes, automatically marks receipts **`STALE`** the moment a commit or base branch changes, and blocks merges without explicit authorization.
+
+<div align="center">
+<img src="assets/architecture.svg" alt="Let Us workflow: Let Us Talk to Decision Brief to Let Us Work with STALE guard and authorized merge" width="860"/>
+</div>
+
+---
+
+## Try the 15-Second Offline Demo
+
+No API keys. No external packages. Pure Python 3.9+ standard library (`sqlite3` + `git`).
+
+A classic production failure: **payment webhook retries**.
+- Record the event *before* crediting the account → crash mid-flight and the customer loses money.
+- Credit the account *before* recording the event → crash mid-flight and a retry **credits `$100` twice (`$200`)**.
+
+Run the real black-box crash-replay + SHA-receipt demo locally:
+
+```bash
+git clone https://github.com/Mikhailovichi/let-us.git
+cd let-us
+python3 examples/webhook-replay/run_demo.py
 ```
 
-**Magpie** · 在桌面端 Library → Skills 导入所选技能目录，选择目标助手并同步。In the desktop Library, install the folder containing the chosen SKILL.md, select agents and sync. Start a fresh chat.
+What happens live on your machine (discussion excerpt is a sample; SQLite crash injection, Git worktrees, and SHA verification run live):
 
-**[WorkBuddy](https://open.workbuddy.cn/docs/skill)** · 运行下方构建命令，上传 `dist/workbuddy/let-us-talk.zip` 或 `dist/workbuddy/let-us-work.zip`。Build below, then upload either script-free ZIP through local import or the developer portal. 本地构建不代表已上架。
+1. **Decision Brief parsed** (`authorized: false` — a decision is never permission to write or merge).
+2. **Buggy two-step commit tested** by an independent subprocess that kills the handler mid-flight and replays `evt_pay_001` (`$100`) → balance becomes **`$200`** → **`FAIL`**.
+3. **Atomic SQLite transaction fix** (unique `event_id` + balance update in one transaction) → replay balance stays **`$100`** → **`PASS`**, bound to the exact `candidate_sha`.
+4. **One sneaky line (`db.commit()` moved early)** creates a new commit → before tests even re-run, `work_helper.py merge-check` flags **`STALE (candidate_sha changed)`** and blocks the merge.
+5. **Fresh independent `PASS` + explicit `--authorized`** → clean serial `git merge --no-ff` and green post-merge tests.
 
-## 本地使用与个性化 / Local use & personalization
+---
 
-两套通用技能共用 `~/.config/let-us/profile.json`（按“内置默认 → 用户配置 → 可信项目门禁 → 当次指令”四层覆盖），不保存密钥、发言正文或执行授权。写代码、连远端、合入分支每次都单独校验当次授权。
+## Install in 30 Seconds
 
-Both `let-us-talk` and `let-us-work` share `~/.config/let-us/profile.json` for your personal roles (host, advisers, executor, reviewer) without touching skill files or storing secrets/authorizations. See [protocol](skills/let-us-talk/references/protocol.md), [decision brief](skills/let-us-work/references/decision-brief.md) and [adapters](skills/let-us-work/references/adapters.md).
+Works with Claude Code, OpenAI Codex, Cursor, Gemini CLI, Antigravity, Windsurf, Orca, and any agent supporting `SKILL.md`.
 
-## 构建和验证 / Build and verify
+### Via [`npx skills`](https://github.com/vercel-labs/skills) (Recommended)
 
-Let Us Talk、构建和离线测试仅需 Python 3.9+ 标准库。The Orca skills require Orca, with available agents and model IDs set for your installation. Check [role defaults](skills/orca-flow/roles.json) before dispatch.
+```bash
+# Install the review room skill
+npx skills add Mikhailovichi/let-us --skill let-us-talk -g
 
-```sh
+# Install the isolated dev & independent review skill
+npx skills add Mikhailovichi/let-us --skill let-us-work -g
+```
+
+> Verify available skills first with `npx skills add Mikhailovichi/let-us --list`.
+
+### Via Magpie
+
+In desktop **Magpie → Library → Skills**, import `skills/let-us-talk` and/or `skills/let-us-work`, tick the agents you want, sync, and start a fresh chat.
+
+### Via WorkBuddy (Script-Free Edition)
+
+Build the script-free ZIP bundles locally and import or upload them on [WorkBuddy Open Platform](https://open.workbuddy.cn/docs/skill):
+
+```bash
+python3 packaging/build_dist.py --check
+# Produces:
+#   dist/workbuddy/let-us-talk.zip
+#   dist/workbuddy/let-us-work.zip
+```
+
+---
+
+## Your First 60 Seconds
+
+Once installed, open a fresh chat and say:
+
+> *"Let's talk this through: should we deduplicate payment webhooks before or after crediting the balance?"*
+
+On first use, `let-us-talk` runs a fast, read-only local check (`scripts/discover.py`) and asks one plain question to set up your room:
+
+> *"I found Codex, Claude, and local Ollama here. Who should join the room? I can host, keep the big picture, and synthesize; Codex can audit code and edge cases; Claude can red-team assumptions — sound good, or want to swap the host? Save this setup for next time?"*
+
+Your preferences live locally in **`~/.config/let-us/profile.json`** (shared by `let-us-talk` and `let-us-work`, layered as `built-in defaults → user profile → trusted project gates → per-turn instructions`). Updating the skills never overwrites your personal setup, and **secrets, prompts, and authorizations are never written to disk**.
+
+---
+
+## What This Won't Fake
+
+Developer tools lose trust when they exaggerate. Here are the hard lines baked into both skills:
+
+- **One model is never sold as two.** If your host only has one model or no verifiable second response, `let-us-talk` says so plainly and offers either a clearly labeled **solo red/blue self-review** or a ready-to-paste **neutral second-opinion card** for another model.
+- **A Decision Brief is not authorization.** Talking through an architecture or saving role preferences never authorizes writing files, contacting remote hosts, or merging branches. Each side-effecting step requires explicit per-run confirmation.
+- **Local receipts are local merge gates.** `work_helper.py` checks commit/base/contract consistency and blocks local merges when receipts are `STALE`, `FAIL`, or unauthorized — it does not configure GitHub Branch Protection for you.
+- **No self-approval.** Raising reasoning effort inside the author's own session does not count as independent review. Without an independent reviewer, `let-us-work` stops honestly at `pending-review`.
+- **Prerequisites & external calls.** Local scripts require Python 3.9+ and Git. External CLIs or APIs require your own logins/keys and may incur provider costs; `let-us-talk` always shows `--dry-run` targets and asks for scope/cost confirmation before sending anything out. WorkBuddy script-free editions deliver structured plans, task cards, and manual handoff checklists only.
+
+---
+
+<details>
+<summary><strong>Orca Ecosystem Extras (Optional Compatibility Skills)</strong></summary>
+
+If you use [Orca](https://orca.dev) as your multi-agent workspace, `let-us-talk` and `let-us-work` detect it automatically. This repository also keeps two Orca-native compatibility skills for users who prefer dedicated Orca shortcuts:
+
+| Skill | Role | Note |
+| --- | --- | --- |
+| [`orca-discuss`](skills/orca-discuss/SKILL.md) | Persistent Orca adviser shortcut (`聊一下·` window reuse) | Shares triggers with `let-us-talk` — enable only one per agent. |
+| [`orca-flow`](skills/orca-flow/SKILL.md) | Full Orca multi-worktree execution, review queue & token reports | Requires Orca CLI; review [`roles.json`](skills/orca-flow/roles.json) before dispatching. |
+
+</details>
+
+## Development & Verification
+
+```bash
 python3 packaging/build_dist.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-[MIT](LICENSE)
+Licensed under [MIT](LICENSE) · Crafted by **Mitchi** ([@Mikhailovichi](https://github.com/Mikhailovichi)).
