@@ -1,0 +1,13 @@
+name = "agent-skills"
+archetype = "software"
+worklog_project = ""
+worklog_issue = 0
+entry_commands = ["python3 packaging/build_dist.py --check", "python3 -m unittest discover -s tests -v"]
+allowed_root_md = []
+agent_policy = "AGENTS.md"
+# Keep standard skill entry names and upstream filenames used in Orca commands.
+ignore_paths = [
+    "skills/*/SKILL.md",
+    "skills/orca-flow/scripts/role-plan.py",
+    "skills/orca-flow/scripts/token-report.py",
+]

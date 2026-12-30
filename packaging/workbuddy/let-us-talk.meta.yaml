@@ -1,0 +1,14 @@
+display_name: "Let Us Talk（聊一下）｜方案评审与决策参谋"
+display_name_en: "Let Us Talk — Multi-Model Decision & Review Partner"
+description_zh: "比较备选方案，找出容易漏掉的风险，明确哪条证据值得先查。支持单模型自审和手动征求第二意见。"
+description_en: "Compare options, challenge assumptions and identify evidence that could change the decision. Review solo or pass a neutral brief to another model."
+version: "1.0.0"
+author: "Agent Skills contributors"
+examples_zh:
+  - "聊一下，新流程该全量上线还是先选两家店试？"
+  - "帮我挑挑这个迁移计划里最危险的假设。"
+  - "给我一张能转给另一个模型的第二意见卡。"
+examples_en:
+  - "Let's talk this through. Should we run a pilot or launch everywhere?"
+  - "Pressure-test the riskiest assumption in this migration plan."
+  - "Write a neutral brief for a second opinion."

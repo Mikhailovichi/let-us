@@ -1,0 +1,15 @@
+{
+  "executor": {
+    "surface": "chat",
+    "model": "codex/gpt-6.3-astra",
+    "effort": "high",
+    "service_tier": "priority"
+  },
+  "reviewer": {
+    "surface": "chat",
+    "model": "codex/gpt-6.3-astra",
+    "effort": "max",
+    "service_tier": "priority",
+    "profile_if_present": "astra"
+  }
+}

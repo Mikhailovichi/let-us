@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+dist/
+_scratch/
+.env*
+.venv/
+.pytest_cache/
+.ws/*
+!.ws/manifest.toml
+data
+models
+runs
+room.json
