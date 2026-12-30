@@ -1,16 +1,16 @@
 """Exercise the offline checkout, including Git and SQLite process boundaries."""
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import unittest
-import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/webhook-replay"
 ASSETS = ROOT / "assets"
-HERO_IMAGES = (ASSETS / "hero-en.svg", ASSETS / "hero-zh.svg")
+HERO_IMAGES = (ASSETS / "hero-en.png", ASSETS / "hero-zh.png")
 
 
 class OfflineDemo(unittest.TestCase):
@@ -55,13 +55,12 @@ class OfflineDemo(unittest.TestCase):
     def test_hero_visuals(self):
         for path in HERO_IMAGES:
             with self.subTest(file=path.name):
-                svg = ET.parse(path).getroot()
-                self.assertEqual(svg.tag, "{http://www.w3.org/2000/svg}svg")
-                self.assertEqual(svg.get("viewBox"), "0 0 960 470")
-                text = " ".join(svg.itertext())
-                self.assertIn("Gemini", text)
-                self.assertIn("GPT", text)
-                self.assertNotRegex(text, r"(?i)\b(sha|worktree|stale|sqlite|authorization)\b")
+                png = path.read_bytes()
+                self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"))
+                self.assertEqual(struct.unpack_from(">II", png, 16), (2240, 1240))
+                self.assertTrue(png.endswith(b"IEND\xaeB`\x82"))
+                self.assertGreaterEqual(len(png), 80_000)
+                self.assertLessEqual(len(png), 320_000)
 
     def test_no_private_paths(self):
         for path in (*HERO_IMAGES,

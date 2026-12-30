@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="assets/hero-zh.svg" alt="Let Us 总览：01 AI 聊天室（拉会讨论对齐），02 AI 分工协作（Gemini 定方向控节奏、GPT 啃硬代码扛重活，各自扬长避短）" width="880"/>
+<img src="assets/hero-zh.png" alt="Gemini 提议在首页加搜索框，GPT 提醒用户可能记不住名字。双方决定既能按名称搜索，也能按分类浏览。Gemini 画分类导航，GPT 写搜索接口。" width="1120"/>
 
 </div>
 
