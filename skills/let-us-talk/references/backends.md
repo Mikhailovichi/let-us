@@ -17,18 +17,19 @@ OpenAI 的 `https://api.openai.com/v1` 或 DeepSeek 的 `https://api.deepseek.co
 
 ```json
 {
-  "host": "current",
-  "partners": [
+  "host": {"agent":"current"},
+  "orca_room": {"prefix":"聊一下·","keep_open":true,"reuse_per_work":true},
+  "advisers": [
     {"id":"audit","backend":"cli","agent":"codex"},
     {"id":"local","backend":"ollama","model":"example-model"},
     {"id":"counter","backend":"openai-compat","base_url":"https://openrouter.ai/api/v1","model":"vendor/model","key_env":"OPENROUTER_API_KEY"},
-    {"id":"peer","backend":"orca","agent":"claude"},
+    {"id":"peer","backend":"orca","agent":"claude","role":"找反例"},
     {"id":"web","backend":"manual"}
   ]
 }
 ```
 
-`current` 表示当前会话。主持也可填一位伙伴的 id，改由该伙伴主持时，当前会话独立贡献意见。
+`current` 表示当前会话。主持也可填 `{"id":"audit"}` 指定伙伴，改由该伙伴主持时，当前会话独立贡献意见。
 其余为参谋。使用简短英文 id，配置中只填环境变量名，绝不填密钥。保存前先征得同意。
 
 ```sh
@@ -41,7 +42,10 @@ python3 scripts/bridge.py room reset
 
 `ROOM_SPEC` 和 `BRIEF` 指向项目外受控临时目录中的配置和脱敏议题卡。只在用户要清除时运行最后一行。
 如只用一次，跳过保存，直接用项目外临时 JSON 加 `--config "$ROOM_SPEC"`，结束后按约定清理。
-默认配置为 `~/.config/let-us-talk/room.json`，测试用独立的 `--config`。省略 `--to` 会逐一问所有非主持伙伴。
+默认配置为 `~/.config/let-us/profile.json`，版本 `schema_version: 1`。保存只更新 `talk`，重置也只清它。
+新文件缺失时兼读旧 `~/.config/let-us-talk/room.json`，保留旧文件。测试用独立的 `--config`。
+`ask` 按内置默认、个人配置、显式指定的可信项目约定 `--project FILE`、本轮 `--overrides FILE` 依次覆盖。
+后两份 JSON 可只写需要改的字段，参谋列表整体替换，均不回写。省略 `--to` 会逐一问所有非主持伙伴。
 超时按每个 CLI 进程或 HTTP 阻塞操作计秒。只预览时不会调用，部分失败仍保留其他回复。不要无授权重试。
 
 ## 通道边界
@@ -53,9 +57,10 @@ python3 scripts/bridge.py room reset
   需支持对应开关的可信版本。可能产生供应商费用和服务端记录。无凭证、版本不兼容或需要系统级隔离时退回手动，不放宽权限。
   其他探测到的程序只列候选。若需查仓库，由获授权的本地参谋在受限环境核事实后摘录。
 - **Orca** 只生成参数建议，不启动。用 `orca agent installed --json` 确认 agent。
-  首轮为 `orca orchestration worker-start`，把建议参数里的 `<brief-file>` 替换为协议卡路径，保留参与者标记和禁写要求。
-  经授权并验证只读边界后才能派发。用最新回执中的 dispatch ID 填入伙伴的 `dispatch` 字段可生成
-  `orca orchestration send --to dispatch:ID` 续谈建议。续谈只算复核。等回执，不轮询，不再派下一级。
+  首轮用 `--topic 短主题` 指定脱敏窗口名，默认用参谋 id。计划用 `orca orchestration worker-start` 新建子工作树以支持命名，
+  把建议参数里的 `<brief-file>` 替换为协议卡路径，保留参与者标记和禁写要求。
+  经授权并验证只读边界后才能派发。同一件事续聊时，在本轮参谋列表的 `dispatch` 字段填最新回执 ID 可生成
+  `orca orchestration send --to dispatch:ID` 续谈建议。每轮用新回执更新 ID。换题或盲评去掉 ID 或设 `reuse_per_work` 为 false。续谈只算复核。等回执，不轮询，不再派下一级。
 - **manual** 只生成可复制卡，不会发送。计划、建议、转交和错误均不算回复。
   `provider-reported` 表示服务响应中的模型名，`configured` 只代表配置值，`unverified` 表示未实证。
 <!-- local:end -->

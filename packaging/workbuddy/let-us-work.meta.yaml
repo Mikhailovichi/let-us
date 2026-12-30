@@ -1,0 +1,14 @@
+display_name: "Let Us Work（开工）｜开发编排与独立验收"
+display_name_en: "Let Us Work — Development Coordination and Independent Review"
+description_zh: "把需求或决策单拆成任务，明确文件边界、依赖和验收标准。纯对话版提供计划、任务单和独立复核清单。"
+description_en: "Turn a request or decision brief into scoped tasks with dependencies and independent acceptance checks. The chat edition produces plans and handoff checklists."
+version: "1.0.0"
+author: "Agent Skills contributors"
+examples_zh:
+  - "开工，按这份决策单拆出可以并行的任务。"
+  - "我一个人开发，请准备一份给独立审稿者的验收清单。"
+  - "主线已更新，哪些改动需要重新验收？"
+examples_en:
+  - "Let us work. Split this decision brief into parallel tasks."
+  - "Prepare an independent review checklist for my solo project."
+  - "Which changes need another review after the base branch moved?"

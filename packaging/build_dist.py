@@ -9,6 +9,21 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "let-us-talk"
 OUTPUT = ROOT / "dist/workbuddy" / (NAME + ".zip")
+WORKBUDDY_SPECS = {
+    "let-us-talk": {
+        "intro": ("WorkBuddy 版默认由当前会话主持。先问用户想当场做单模型红蓝自审，还是要一张手动第二意见卡。"
+                  "需要其他伙伴时，确认人选、角色和分享范围。参见 @references/protocol.md 和 @references/backends.md。"
+                  "后续接入获授权的只读 MCP 并核验两路回复后，才可升级为自动双模。"),
+        "portable_refs": {"backends.md"},
+        "raw_refs": {"protocol.md"},
+    },
+    "let-us-work": {
+        "intro": ("WorkBuddy 纯对话版聚焦任务拆解、文件边界、依赖排序和独立复核清单。"
+                  "可承接 @references/decision-brief.md，需要真正执行代码或独立审稿时，按 @references/adapters.md 交由外部执行者与审稿者。"),
+        "portable_refs": {"adapters.md"},
+        "raw_refs": {"decision-brief.md"},
+    },
+}
 META = {"display_name", "display_name_en", "description_zh", "description_en",
         "examples_zh", "examples_en", "version", "author"}
 PRIVATE = re.compile(
@@ -99,10 +114,10 @@ def validate_sources(root):
         entry = directory / "SKILL.md"
         check(entry.is_file(), "Missing skill entry")
         text = entry.read_text(encoding="utf-8")
-        if directory.name == NAME:
-            check(len(text.splitlines()) <= 160, "Main skill exceeds 160 lines")
+        if directory.name in WORKBUDDY_SPECS:
+            check(len(text.splitlines()) <= 160, f"Skill {directory.name} exceeds 160 lines")
         sources[directory.name] = parse(text, directory.name)
-    check({NAME, "orca-flow", "orca-discuss"} <= sources.keys(), "Missing skill")
+    check({"let-us-talk", "let-us-work", "orca-flow", "orca-discuss"} <= sources.keys(), "Missing skill")
     for folder in ("skills", "packaging", "tests"):
         for path in (root / folder).rglob("*"):
             check(not path.is_symlink(), "Symlink in source tree")
@@ -132,52 +147,62 @@ def render(fields):
     return "\n".join(lines) + "\n---\n"
 
 
-def files(root):
-    fields, body = validate_sources(root)[NAME]
-    meta = yaml_fields((root / "packaging/workbuddy/let-us-talk.meta.yaml").read_text(encoding="utf-8"))
+def files(root, slug=NAME):
+    spec = WORKBUDDY_SPECS[slug]
+    fields, body = validate_sources(root)[slug]
+    meta = yaml_fields((root / "packaging/workbuddy" / f"{slug}.meta.yaml").read_text(encoding="utf-8"))
     check(set(meta) == META and re.fullmatch(r"\d+\.\d+\.\d+", meta["version"]), "Invalid WorkBuddy metadata")
-    intro = ("WorkBuddy 版默认由当前会话主持。先问用户想当场做单模型红蓝自审，还是要一张手动第二意见卡。"
-             "需要其他伙伴时，确认人选、角色和分享范围。参见 @references/protocol.md 和 @references/backends.md。"
-             "后续接入获授权的只读 MCP 并核验两路回复后，才可升级为自动双模。")
-    refs = root / "skills" / NAME / "references"
-    return {"SKILL.md": render({**fields, **meta}) + portable(body, intro),
-            "references/protocol.md": (refs / "protocol.md").read_text(encoding="utf-8"),
-            "references/backends.md": portable((refs / "backends.md").read_text(encoding="utf-8"))}
+    refs = root / "skills" / slug / "references"
+    out = {"SKILL.md": render({**fields, **meta}) + portable(body, spec["intro"])}
+    for ref in sorted(spec["raw_refs"]):
+        out["references/" + ref] = (refs / ref).read_text(encoding="utf-8")
+    for ref in sorted(spec["portable_refs"]):
+        out["references/" + ref] = portable((refs / ref).read_text(encoding="utf-8"))
+    return out
 
 
-def verify(buffer, expected):
+def verify(buffer, expected, slug=NAME):
     with zipfile.ZipFile(buffer) as package:
-        check(sorted(package.namelist()) == sorted(NAME + "/" + k for k in expected), "Wrong ZIP layout")
+        check(sorted(package.namelist()) == sorted(slug + "/" + k for k in expected), "Wrong ZIP layout")
         check(package.testzip() is None, "Corrupt ZIP")
         for name, original in expected.items():
-            text = package.read(NAME + "/" + name).decode()
+            text = package.read(slug + "/" + name).decode()
             check(text == original, "ZIP content mismatch")
             public(text, name)
-            check(not re.search(r"scripts/|\.py\b|python3|room\.json|--dry-run|<!-- local:", text),
+            check(not re.search(r"scripts/|\.py\b|python3|room\.json|profile\.json|work_helper|--dry-run|<!-- local:", text),
                   "Local-only instructions in ZIP")
             if name == "SKILL.md":
-                parse(text, NAME, workbuddy=True)
+                parse(text, slug, workbuddy=True)
                 for target in re.findall(r"(?:@|\()(references/[\w.-]+)", text):
                     check(target in expected, "Broken reference")
 
 
-def build(root=ROOT, output=OUTPUT):
-    expected = files(root)
+def build(root=ROOT, output=OUTPUT, slug=NAME):
+    expected = files(root, slug)
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as package:
         for name, content in expected.items():
-            info = zipfile.ZipInfo(NAME + "/" + name)
+            info = zipfile.ZipInfo(slug + "/" + name)
             info.external_attr = 0o100644 << 16
             package.writestr(info, content.encode(), compress_type=zipfile.ZIP_DEFLATED)
-    verify(buffer, expected)
+    verify(buffer, expected, slug)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(buffer.getvalue())
-    verify(output, expected)
+    verify(output, expected, slug)
+
+
+def build_all(root=ROOT):
+    outputs = []
+    for slug in WORKBUDDY_SPECS:
+        out = root / "dist/workbuddy" / (slug + ".zip")
+        build(root, out, slug)
+        outputs.append(out)
+    return outputs
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Build and verify (also the default)")
     parser.parse_args()
-    build()
-    print("Validated all skills and", OUTPUT.relative_to(ROOT))
+    built = build_all()
+    print("Validated all skills and", ", ".join(str(p.relative_to(ROOT)) for p in built))

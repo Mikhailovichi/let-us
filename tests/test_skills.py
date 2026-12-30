@@ -87,7 +87,7 @@ class Discovery(Isolated):
 class Room(Isolated):
     def test_round_trip_reset(self):
         self.invoke("room", "save", "--config", self.path, data=ROOM)
-        self.assertEqual(self.invoke("--config", self.path, "room", "show"), ROOM)
+        self.assertEqual(self.invoke("--config", self.path, "room", "show"), bridge.resolve_talk(ROOM))
         self.assertEqual(self.path.stat().st_mode & 0o077, 0)
         self.invoke("room", "--config", self.path, "reset")
         self.assertFalse(self.path.exists())
@@ -95,7 +95,7 @@ class Room(Isolated):
 
     def test_default_location_in_fake_home(self):
         self.invoke("room", "save", data=ROOM)
-        self.assertTrue((self.home / ".config/let-us-talk/room.json").is_file())
+        self.assertTrue((self.home / ".config/let-us/profile.json").is_file())
         self.invoke("room", "reset")
 
     def test_unsafe_config(self):
@@ -255,7 +255,13 @@ class Packaging(Isolated):
                 dist.yaml_fields(bad)
 
     def test_all_sources_and_privacy(self):
-        self.assertEqual(len(dist.validate_sources(ROOT)), 3)
+        self.assertEqual(len(dist.validate_sources(ROOT)), 4)
+        work_zip = self.home / "let-us-work.zip"
+        dist.build(ROOT, work_zip, "let-us-work")
+        with zipfile.ZipFile(work_zip) as archive:
+            self.assertEqual(len(archive.namelist()), 3)
+            fields, _ = dist.parse(archive.read("let-us-work/SKILL.md").decode(), "let-us-work", True)
+            self.assertEqual(len(fields["examples_zh"]), 3)
         for sample in [SECRET, "/" + "Users/" + "example", "192." + "168.1.2",
                        "db." + "internal", "--host " + "sample-v2", "api_key" + "=abcdefghijklmnop"]:
             with self.assertRaises(ValueError):
