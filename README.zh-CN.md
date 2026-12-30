@@ -11,7 +11,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="Let Us 支付回调重放离线演示：双倍入账 FAIL、单事务修复 PASS、顺手改一行立刻触发 STALE 拦合入" width="840"/>
+<img src="assets/workflow-zh.gif" alt="Let Us 三步流程图动画：二者对齐 → 分发执行 → 合并检查（追踪一张 100 元订单从发现坑、打回重改、改一行旧通过作废到确认合并的全过程）" width="880"/>
 
 </div>
 
@@ -30,7 +30,7 @@
 - **[`let-us-work`（开工）](skills/let-us-work/SKILL.md)** — 承接需求或决策单，按文件边界隔离施工，将每次独立审稿严格绑定到 `base_sha`、`candidate_sha` 与验收契约。只要代码改了一行或主线前移，旧回执立刻自动作废为 **`STALE`**，未经当次授权拒绝合入。
 
 <div align="center">
-<img src="assets/architecture.svg" alt="Let Us 工作流：Let Us Talk 到共享决策单再到 Let Us Work 与 STALE 防线" width="860"/>
+<img src="assets/architecture-zh.svg" alt="Let Us 三步大白话流程图：二者对齐 → 分发执行 → 合并检查" width="880"/>
 </div>
 
 ---

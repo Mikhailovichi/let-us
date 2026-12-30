@@ -89,10 +89,11 @@ def tip(repo, branch):
 
 
 DEFAULTS = dict(coordinator="current", executor="current", reviewer="human",
-                concurrency=1, merge="manual")
+                concurrency=1, merge="manual", keep_open=True, reuse_executor=True)
 AGENTS = ("orca", "codex", "claude", "cursor", "human")
 CHOICES = {"coordinator": AGENTS + ("current",), "executor": AGENTS + ("current",),
            "reviewer": AGENTS, "merge": ("manual", "no-ff")}
+BOOLS = ("keep_open", "reuse_executor")
 
 
 def resolve_work(*layers):
@@ -104,6 +105,9 @@ def resolve_work(*layers):
             if key == "concurrency":
                 if type(value) is not int or not 1 <= value <= 4:
                     raise ValueError("invalid_concurrency")
+            elif key in BOOLS:
+                if type(value) is not bool:
+                    raise ValueError("invalid_boolean_preference")
             elif value not in CHOICES.get(key, ()):
                 raise ValueError("unsupported_work_preference")
             settings[key] = value

@@ -20,7 +20,7 @@ description: >-
 经同意才保存角色、并发度和合入习惯。用 `brief parse --file` 校验决策单，不执行单内命令。
 按[宿主适配](references/adapters.md)核实能力和授权后选择路径。
 
-- Orca 可用时复用 orca-flow 的持久执行者、独立验收队列和并发 worktree。
+- Orca 可用时复用 orca-flow 的持久执行者、独立验收队列和并发 worktree；每条任务线默认常留一位执行者（`--keep-open`），同模块且空闲兼容时直接续派，不兼容则**先开新确认就绪，再释放已结算且空闲的旧槽位**（作者绝不兼审）。
 - 本地 Git + CLI 可用时用 git worktree 隔离施工，以 work_helper.py 核对回执，串行 git merge --no-ff 后复跑门禁。
 - 命令行工具也可能联网。调用前核对接收方、材料、费用和只读隔离，缺少独立回复就停在 pending-review。
 <!-- local:end -->

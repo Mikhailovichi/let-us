@@ -11,7 +11,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="Let Us payment webhook crash-replay demo showing FAIL on double credit, PASS on atomic transaction, and STALE merge block after a one-line edit" width="840"/>
+<img src="assets/workflow-en.gif" alt="Let Us 3-step flowchart walkthrough: 1. Align (two AIs catch payment traps) -> 2. Execute (approved isolated worker + separate reviewer) -> 3. Verify & Merge (reject double credit, expire pass on 1-line edit, approve merge)" width="880"/>
 
 </div>
 
@@ -30,7 +30,7 @@ Most AI coding setups share the same two blind spots:
 - **[`let-us-work`](skills/let-us-work/SKILL.md)** — Turns a request or Decision Brief into isolated worktree tasks, binds every independent review to exact `base_sha` + `candidate_sha` + contract hashes, automatically marks receipts **`STALE`** the moment a commit or base branch changes, and blocks merges without explicit authorization.
 
 <div align="center">
-<img src="assets/architecture.svg" alt="Let Us workflow: Let Us Talk to Decision Brief to Let Us Work with STALE guard and authorized merge" width="860"/>
+<img src="assets/architecture.svg" alt="Let Us 3-step plain-language flowchart: 1. Align -> 2. Execute -> 3. Verify & Merge" width="880"/>
 </div>
 
 ---

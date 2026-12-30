@@ -56,9 +56,12 @@ class Preferences(Sandbox):
         turn = self.file("turn", {"concurrency": 4})
         show = self.helper("profile", "show", *args, "--project", project, "--overrides", turn)
         self.assertEqual(show, dict(coordinator="current", executor="codex", reviewer="claude",
-                                    concurrency=4, merge="manual"))
+                                    concurrency=4, merge="manual", keep_open=True, reuse_executor=True))
         self.assertEqual(self.helper("profile", "show", *args)["concurrency"], 2)
-        self.assertEqual(saved, json.loads(config.read_text()))
+        self.helper("profile", "save", *args, stdin='{"keep_open":false,"reuse_executor":false}')
+        self.assertFalse(self.helper("profile", "show", *args)["keep_open"])
+        self.assertFalse(self.helper("profile", "show", *args)["reuse_executor"])
+        self.helper("profile", "save", *args, stdin='{"keep_open":"yes"}', ok=False)
 
     def test_no_secrets_or_authorization(self):
         for data in ({"authorized": True}, {"token": "x"}, {"executor": "private value"},

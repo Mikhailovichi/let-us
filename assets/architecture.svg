@@ -1,81 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
-  <title id="title">Let Us · From blind review to authorized merge</title>
-  <desc id="desc">Let Us Talk produces a Decision Brief. Let Us Work isolates the change and reviews the exact commit independently. One changed line revokes the pass. A fresh review and separate authorization are required to merge.</desc>
-  <defs>
-    <linearGradient id="paper" x2="1" y2="1">
-      <stop stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f8fafc"/>
-    </linearGradient>
-    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r=".9" fill="#94a3b8" opacity=".28"/>
-    </pattern>
-    <path id="arrow" d="M0 0h119m-7-6 7 6-7 6" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <style>
-      text {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill:#0f172a}
-      .mono {font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-weight:600}
-      .head {font-size:20px; font-weight:700}
-      .detail {font-size:16px; fill:#475569}
-      .icon {fill:none; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round}
-    </style>
-  </defs>
-  <rect x=".5" y=".5" width="959" height="359" rx="20" fill="url(#paper)" stroke="#e2e8f0"/>
-  <rect x="16" y="62" width="928" height="93" fill="url(#grid)"/>
-  <g transform="translate(31 31)" stroke="#059669" stroke-width="3.5" stroke-linecap="round" fill="none">
-    <path d="M0 0l7 7-7 7M12 14h10"/>
-  </g>
-  <text x="66" y="45" font-size="22" font-weight="700">Let Us</text>
-  <text x="928" y="43" text-anchor="end" class="mono" font-size="14" letter-spacing="1.3" style="fill:#64748b">FROM DISCUSSION TO MERGE</text>
-  <g xmlns:xlink="http://www.w3.org/1999/xlink">
-    <use x="176" y="109" xlink:href="#arrow"/>
-    <use x="405" y="109" xlink:href="#arrow"/>
-    <use x="634" y="109" xlink:href="#arrow"/>
-  </g>
-  <g class="icon">
-    <g transform="translate(121 109)" stroke="#0284c7">
-      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
-      <path d="M-8 7h-3l-8 6V-11q0-5 5-5H4q5 0 5 5v2"/>
-      <path d="M-3 0q0-4 4-4h14q4 0 4 4v18l-7-5H1q-4 0-4-4Z"/>
-      <path d="M4 4h8"/>
-    </g>
-    <g transform="translate(350 109)" stroke="#7c3aed">
-      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
-      <path d="M-14-15q0-4 4-4H4l10 10v24q0 4-4 4h-20q-4 0-4-4ZM4-19v10h10M-7-1H7M-7 7H3"/>
-    </g>
-    <g transform="translate(579 109)" stroke="#0891b2">
-      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.5"/>
-      <circle cx="-11" cy="-14" r="5"/><circle cx="-11" cy="14" r="5"/><circle cx="12" cy="-11" r="5"/>
-      <path d="M-11-9V9M12-6C12 6-11-1-11 9"/>
-    </g>
-    <g transform="translate(808 109)" stroke="#059669">
-      <rect x="-35" y="-35" width="70" height="70" rx="21" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
-      <path d="M0-19l17 7v9Q17 12 0 20Q-17 12-17-3v-9Z"/>
-      <path d="M-8 0l6 6L9-6"/>
-    </g>
-  </g>
-  <g text-anchor="middle">
-    <g class="head">
-      <text x="121" y="183">Let Us Talk</text>
-      <text x="350" y="183">Decision Brief</text>
-      <text x="579" y="183">Let Us Work</text>
-      <text x="808" y="183">STALE Guard</text>
-    </g>
-    <g class="detail">
-      <text x="121" y="211" class="detail">Blind multi-model room</text>
-      <text x="121" y="234" class="detail">Kills sycophancy</text>
-      <text x="350" y="211" class="detail">Contract only</text>
-      <text x="350" y="234" class="detail">No merge authorization</text>
-      <text x="579" y="211" class="detail">Isolated worktree</text>
-      <text x="579" y="234" class="detail">Independent SHA review</text>
-      <text x="808" y="211" class="detail">Check the reviewed SHA</text>
-      <text x="808" y="234" font-size="16" font-weight="600" style="fill:#059669">Authorized merge</text>
-    </g>
-  </g>
-  <rect x="28" y="264" width="904" height="68" rx="13" fill="#f1f5f9" stroke="#e2e8f0"/>
-  <g class="mono" font-size="16">
-    <text x="52" y="304" class="mono" style="fill:#059669">PASS</text>
-    <path d="M111 298h36l-5-5m5 5-5 5M473 298h36l-5-5m5 5-5 5" stroke="#94a3b8" stroke-width="2" fill="none"/>
-    <text x="167" y="304" class="mono" style="fill:#0f172a">1 line changed = PASS revoked</text>
-    <text x="530" y="304" class="mono" style="fill:#d97706">STALE</text>
-    <text x="908" y="304" text-anchor="end" font-size="16" style="fill:#475569">Review again before merging</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" xml:lang="en" role="img" aria-labelledby="title" font-family="Helvetica Neue, Arial, sans-serif">
+  <title id="title">From a shared plan to a merge you approve</title>
+  <rect x="1" y="1" width="958" height="358" rx="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="24" width="280" height="214" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="133" y="44" width="62" height="62" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <g transform="translate(164 75) scale(1.06)"><path d="M-8 5h-2l-7 6V-10q0-4 4-4H3q4 0 4 4v1M-3 0q0-4 4-4h12q4 0 4 4v16l-6-5H1q-4 0-4-4ZM3 3.5h8" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <text x="164" y="141" text-anchor="middle" font-size="21" fill="#1d4ed8" font-weight="700">1. Align (Let Us Talk)</text>
+  <text x="164" y="178" text-anchor="middle" font-size="16" fill="#475569" font-weight="500">Two AIs look for risks separately.</text>
+  <text x="164" y="205" text-anchor="middle" font-size="16" fill="#475569" font-weight="500">They agree on a written plan.</text>
+  <path d="M310 131H334m-6 -6 6 6 -6 6" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="340" y="24" width="280" height="214" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="449" y="44" width="62" height="62" rx="18" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <g transform="translate(480 75) scale(1.06)"><path d="M0-15h-11q-4 0-4 4v22q0 4 4 4h21q4 0 4-4V2M-6 6l2-7 12-12q3-3 6 0t0 6L2 5ZM6-10l6 6" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <text x="480" y="141" text-anchor="middle" font-size="21" fill="#6d28d9" font-weight="700">2. Execute (Let Us Work)</text>
+  <text x="480" y="178" text-anchor="middle" font-size="16" fill="#475569" font-weight="500">You give the go-ahead.</text>
+  <text x="480" y="205" text-anchor="middle" font-size="16" fill="#475569" font-weight="500">One AI works on a separate draft.</text>
+  <path d="M626 131H650m-6 -6 6 6 -6 6" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="656" y="24" width="280" height="214" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="765" y="44" width="62" height="62" rx="18" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <g transform="translate(796 75) scale(1.06)"><path d="M0-17l15 6v8Q15 10 0 17Q-15 10-15-3v-8ZM-7-1l5 5L8-6" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <text x="796" y="141" text-anchor="middle" font-size="21" fill="#047857" font-weight="700">3. Verify &amp; Merge</text>
+  <text x="796" y="178" text-anchor="middle" font-size="16" fill="#475569" font-weight="500">A different AI checks the result.</text>
+  <text x="796" y="205" text-anchor="middle" font-size="16" fill="#475569" font-weight="500">You decide whether to merge.</text>
+  <rect x="24" y="258" width="912" height="78" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <rect x="44" y="276" width="123" height="42" rx="21" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="105" y="303" text-anchor="middle" font-size="18" fill="#047857" font-weight="700">Passed ✓</text>
+  <path d="M183 297H213m-6 -6 6 6 -6 6" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="313" y="303" text-anchor="middle" font-size="18" fill="#0f172a" font-weight="700">Even 1 more edit</text>
+  <path d="M413 297H443m-6 -6 6 6 -6 6" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="690" y="303" text-anchor="middle" font-size="17" fill="#b45309" font-weight="700">Old pass expires · Re-check before you approve merge</text>
 </svg>
